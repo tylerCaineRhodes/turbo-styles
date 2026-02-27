@@ -1,0 +1,79 @@
+turbo-frame {
+  display: block;
+  border: 2px dashed #3b82f6;
+  margin: 10px 0;
+  padding: 10px;
+  position: relative;
+}
+
+turbo-frame:not([busy]) {
+  background-color: rgba(59, 130, 246, 0.05);
+}
+
+turbo-frame[busy] {
+  border-style: solid;
+  background-color: rgba(59, 130, 246, 0.2);
+  outline: 3px solid #60a5fa;
+}
+
+turbo-frame::before {
+  content: "Frame: #" attr(id);
+  position: absolute;
+  top: -12px;
+  left: 10px;
+  background: #3b82f6;
+  color: white;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  z-index: 10;
+}
+
+turbo-cable-stream-source {
+  display: block;
+  border-top: 2px solid #ef4444;
+  margin: 20px 0;
+  position: relative;
+  height: 0;
+}
+
+turbo-cable-stream-source::before {
+  content: "Stream: " attr(channel) " - " attr(signed-stream-name);
+  position: absolute;
+  top: -12px;
+  right: 10px;
+  background: #ef4444;
+  color: white;
+  font-size: 10px;
+  font-family: monospace;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  z-index: 20;
+}
+
+@keyframes turbo-stream-receive {
+  0%   { border-top-width: 10px; border-top-color: #fbbf24; box-shadow: 0 -8px 20px 4px rgba(251, 191, 36, 0.8); }
+  60%  { border-top-width: 5px;  border-top-color: #f97316; box-shadow: 0 -4px 12px 2px rgba(249, 115, 22, 0.4); }
+  100% { border-top-width: 2px;  border-top-color: #ef4444; box-shadow: none; }
+}
+
+turbo-cable-stream-source.turbo-receiving {
+  animation: turbo-stream-receive 1s ease-out forwards;
+}
+
+turbo-cable-stream-source.turbo-receiving::before {
+  background: #fbbf24;
+  color: #000;
+}
+
+turbo-cable-stream-source[connected]::after {
+  content: "connected";
+  position: absolute;
+  top: -30px;
+  right: 140px;
+  color: #10b981;
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: bold;
+}
